@@ -27,19 +27,19 @@ function sheet(html,cls,acts){var o=document.createElement('div');o.className='o
  o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.x'))close()});o.close=close;return o}
 function sheetAbout(){sheet('<h3>'+T('nav_about')+'</h3><p>'+esc(ST.about)+'</p>')}
 function sheetContact(){var h='<h3>'+T('nav_contact')+'</h3><div class="lines">';
- ST.phones.forEach(function(p){var w='2'+p.replace(/\D/g,'');h+='<a href="https://wa.me/'+w+'" target="_blank" rel="noopener"><span>واتساب</span><b>'+esc(p)+'</b></a>'});
- if(ST.support)h+='<a href="tel:'+ST.support.replace(/\s/g,'')+'"><span>دعم فني ومبيعات</span><b>'+esc(ST.support)+'</b></a>';
+ (ST.contacts||[]).forEach(function(c){var d=String(c.p||'').replace(/\D/g,''),w=d.charAt(0)==='0'?'2'+d:d;h+='<div class="cn"><div class="cl">'+esc(c.l)+'</div><div class="cp"><bdi dir="ltr">'+esc(c.p)+'</bdi></div><div class="ca"><a href="https://wa.me/'+w+'" target="_blank" rel="noopener">واتساب</a><a href="tel:'+d+'">اتصال</a></div></div>'});
  var nm={facebook:'فيسبوك',instagram:'إنستجرام',tiktok:'تيك توك',youtube:'يوتيوب',telegram:'تيليجرام'};
  Object.keys(ST.social||{}).forEach(function(k){if(ST.social[k])h+='<a href="'+esc(ST.social[k])+'" target="_blank" rel="noopener"><span>'+nm[k]+'</span><b>فتح</b></a>'});
- h+='</div>';ST.addresses.forEach(function(a){h+='<p>📍 '+esc(a)+'</p>'});h+='<p>المعاملات عبر واتساب وليس ماسنجر.</p>';sheet(h)}
+ h+='</div>';var ad='';D.branches.forEach(function(b){if(b.address)ad+='<p>📍 <b>'+esc(b.name)+'</b><br>'+esc(b.address)+'</p>'});
+ if(ad)h+='<h3 class="subh">العناوين</h3>'+ad;h+='<p>المعاملات عبر واتساب وليس ماسنجر.</p>';sheet(h)}
 function sheetAgents(){var h='<h3>'+T('nav_agents')+'</h3><div class="lines">';
  D.branches.forEach(function(b){h+='<button class="ln" data-b="'+b.id+'"><span>'+esc(b.gov)+'</span><b>'+esc(b.name)+'</b></button>'});h+='</div>';
  var o=sheet(h);$$('[data-b]',o).forEach(function(x){x.onclick=function(){o.close();location.hash=x.dataset.b==='main'?'#shop':'#b/'+x.dataset.b}})}
 function openSheet(n){({about:sheetAbout,contact:sheetContact,agents:sheetAgents})[n]()}
 /* home */
-function showHome(){clearTimeout(rT);closePanel();$('#shop').innerHTML='';$('#shop').hidden=true;$('#home').hidden=false;$('#cartbar').hidden=true;$('#up').hidden=true;window.scrollTo({top:0,behavior:'instant'});
+function showHome(){clearTimeout(rT);closePanel();var sh=$('#shop');sh.hidden=true;setTimeout(function(){if(sh.hidden)sh.innerHTML=''},500);$('#home').hidden=false;$('#cartbar').hidden=true;$('#up').hidden=true;window.scrollTo(0,0);
  $('#supportTop').textContent=ST.support?'☎ '+ST.support:'';
- $('#tiles').innerHTML=(D.sections||[]).filter(function(x){return!x.off}).map(function(x){return'<button type="button" class="tile" data-sec="'+esc(x.id)+'"><img src="'+esc(x.img)+'" alt="" loading="lazy"><span>'+esc(x.title)+'</span></button>'}).join('');
+ if(!$('#tiles').children.length)$('#tiles').innerHTML=(D.sections||[]).filter(function(x){return!x.off}).map(function(x){return'<button type="button" class="tile" data-sec="'+esc(x.id)+'"><img src="'+esc(x.img)+'" alt="" loading="lazy"><span>'+esc(x.title)+'</span></button>'}).join('');
  if(!$('#homefoot').children.length)$('#homefoot').innerHTML=footer();
  $('#enter').classList.add('press')}
 /* chooser */
@@ -66,7 +66,7 @@ function addToCart(it,b,v,t){var c=cart(b),dup=c.some(function(x){return x.c===i
 var panelEl=null;
 function closePanel(){if(panelEl){panelEl.remove();panelEl=null}if(openCard){openCard.classList.remove('on');openCard=null}}
 function showShop(bid,sid){if(!BR[bid])bid='main';cur=bid;var B=BR[bid],items=B.items,sec=sid?(D.sections||[]).filter(function(x){return x.id===sid})[0]:null;secIdx=[];var kws=sec?kwList(sec.kw):null;items.forEach(function(it,i){if(!sec||match(it,kws))secIdx.push(i)});
- $('#home').hidden=true;var S=$('#shop');S.hidden=false;window.scrollTo({top:0,behavior:'instant'});closePanel();
+ $('#home').hidden=true;var S=$('#shop');S.hidden=false;window.scrollTo(0,0);closePanel();
  var h='<header class="shophead"><button class="iconbtn" data-act="home" aria-label="الرئيسية">'+ICON.home+'</button><div class="ttl">'+esc(sec?sec.title:(bid==='main'?ST.title:B.name))+'</div><button class="iconbtn" data-act="cart" aria-label="السلة">'+ICON.cart+'<span class="badge" id="cnt">0</span></button></header>';
  if(bid!=='main')h+='<div class="branchinfo"><b>'+esc(B.name)+'</b>'+esc(B.gov)+' — '+esc(B.address)+socials(B.social)+'</div>';
  h+='<div class="searchwrap"><div class="searchbox"><input id="q" type="search" placeholder="'+T('search_ph')+'" autocomplete="off"><span>'+ICON.search+'</span></div><div class="sugg" id="sugg" hidden></div></div><button class="agentsbtn" data-sheet="agents">'+T('nav_agents')+'</button>';

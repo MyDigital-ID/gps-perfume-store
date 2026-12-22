@@ -1,4 +1,4 @@
-const V='gps-v6';
+const V='gps-v7';
 const SHELL=['./','index.html','style.css','script.js','shared.js','loader.js','install.js','manifest.json','site-data.json',
 'assets/video/splash.mp4','assets/images/bottle.jpg','assets/images/bottle-sm.jpg','assets/images/logo.jpg','assets/images/hero.jpg','assets/images/features.jpg','assets/images/banner2.jpg',
 'assets/images/tile1.jpg','assets/images/tile2.jpg','assets/images/tile3.jpg','assets/images/tile4.jpg','assets/images/tile5.jpg','assets/images/tile6.jpg',
