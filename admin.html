@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم — جي بي إس</title>
+<style>
+:root{--navy:#0b2350;--gold:#c9a43a;--gold2:#e7c35a;--cream:#fdf2e3;--orange:#f39b1f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cream);font-family:"Segoe UI",Tahoma,Arial,system-ui,sans-serif;color:#1a1a1a;padding-bottom:90px}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+header.top{background:var(--navy);color:var(--gold2);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold)}
+header.top b{font-size:18px}
+header.top button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:8px 12px}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;background:#fff;padding:8px;border-bottom:2px solid var(--gold);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;padding:9px 14px;border:2px solid var(--gold);border-radius:20px;background:#fff;color:var(--navy);font-weight:800}
+.tabs button.on{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
+main{max-width:760px;margin:0 auto;padding:10px}
+.card{background:#fff;border:1.5px solid #e6d7b5;border-radius:14px;padding:12px;margin:10px 0}
+.card h3{margin:0 0 8px;color:var(--navy);font-size:18px}
+label{display:block;margin:10px 0 3px;font-weight:700;color:var(--navy);font-size:14px}
+input,select,textarea{width:100%;padding:10px;border:2px solid var(--gold);border-radius:10px;font:inherit;background:#fff}
+textarea{resize:vertical}
+input[type=checkbox]{width:auto;accent-color:var(--navy);transform:scale(1.3);margin-inline-end:8px}
+.chk{display:flex;align-items:center;font-weight:600;margin-top:8px}
+.btn{display:block;width:100%;padding:12px;border-radius:12px;font-weight:800;font-size:16px;background:linear-gradient(var(--gold2),var(--gold));color:var(--navy);border:2px solid var(--navy)}
+.btn.alt{background:#fff}.btn.sm{padding:9px 10px;font-size:14px}
+.btn:disabled{opacity:.6}
+.row2,.row3{display:grid;gap:8px;margin-top:8px}.row2{grid-template-columns:1fr 1fr}.row3{grid-template-columns:1fr 1fr 1fr}
+.row3 input{min-width:0}
+.del{margin-top:8px;background:#fff;color:#c0161c;border:2px solid #c0161c;border-radius:10px;padding:7px 12px;font-weight:800}
+.mv{display:flex;gap:6px;margin-top:8px}.mv button{flex:1;padding:8px;border:2px solid var(--gold);border-radius:10px;background:#fff;font-weight:800}
+.hint{font-size:13px;color:#666;margin:6px 0}
+.err{color:#c0161c;font-weight:700;min-height:20px;margin-top:6px}
+.login{max-width:420px;margin:30px auto}
+.login h2{margin:0 0 6px;color:var(--navy)}
+.imgrow{display:flex;gap:12px;align-items:center}.imgrow img{width:110px;height:80px;object-fit:cover;border-radius:10px;border:2px solid var(--gold);background:#eee}
+.imgrow>div{flex:1}.imgrow .btn{margin-top:8px}
+.secrow{display:flex;gap:10px}.secrow img{width:96px;height:64px;object-fit:cover;border-radius:10px;border:2px solid var(--gold)}.secrow>div{flex:1}
+.prev{font-size:13px;color:#333;background:#faf5e6;border-radius:8px;padding:8px;margin-top:8px;line-height:1.7}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0}.pager button{padding:8px 16px;border:2px solid var(--gold);border-radius:10px;background:#fff;font-weight:800}
+.res button{display:flex;justify-content:space-between;width:100%;padding:10px;margin-top:6px;border:1.5px solid var(--gold);border-radius:10px;background:#fff;text-align:start}
+.brow{display:flex;align-items:center;gap:8px;border:1.5px solid #e6d7b5;border-radius:10px;padding:8px;margin-top:6px}.brow span{flex:1}
+.brow button{border:2px solid var(--gold);border-radius:8px;background:#fff;padding:4px 10px;font-weight:800}
+#savebar{position:fixed;inset-inline:0;bottom:0;z-index:50;padding:10px;background:var(--navy);border-top:3px solid var(--orange);display:flex;gap:8px}
+#savebar .btn{flex:2}#savebar .alt{flex:1}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:200;max-width:90vw;font-weight:700;pointer-events:none;opacity:0;transition:opacity .2s}
+#toast.on{opacity:1}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:14px}
+.ov .box{background:#fff;border-radius:16px;padding:16px;max-width:420px;width:100%;border:3px solid var(--gold);max-height:90vh;overflow:auto}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="savebar" hidden><button class="btn" id="sv" type="button">حفظ ونشر التغييرات</button><button class="btn alt" id="rv" type="button">تراجع</button></div>
+<div id="toast"></div>
+<input type="file" id="file" hidden>
+<script src="admin-config.js"></script>
+<script src="shared.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
