@@ -73,7 +73,7 @@ h2.sec::after{background:linear-gradient(270deg,transparent,var(--gold))}
 #toast.on{transform:translate(-50%,0)}
 /* sheets */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:flex;align-items:flex-end;justify-content:center}
-.sh{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:0 14px calc(18px + var(--bar));border-top:4px solid var(--gold)}
+.sh{background:#fff;width:100%;max-width:640px;max-height:calc(100% - 10px);overflow:auto;overscroll-behavior:contain;border-radius:20px 20px 0 0;padding:0 14px calc(18px + var(--bar));border-top:4px solid var(--gold)}
 .sh h3{margin:0 0 10px;color:var(--navy);font-size:20px}
 .sh .x{flex:none;width:46px;height:46px;border-radius:50%;background:#eee;font-size:28px;line-height:1}
 .sh p{white-space:pre-line;margin:0 0 10px}
