@@ -127,3 +127,6 @@ a.agentsbtn{text-align:center;text-decoration:none}
 .cn .ca{display:flex;gap:6px}.cn .ca a{padding:7px 12px;border:1.5px solid var(--navy);border-radius:10px;color:var(--navy);font-weight:800;text-decoration:none;font-size:14px;margin:0;width:auto}
 .sh .subh{margin-top:14px;font-size:17px}
 .sh p b{color:var(--navy)}
+
+.card.na{position:relative}.card.na img{opacity:.45;filter:grayscale(1)}.card.na:after{content:"غير متوفر";position:absolute;top:8px;right:8px;background:#c4151c;color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:8px}
+.namsg{color:#c4151c;font-weight:800;text-align:center;margin:12px 0}
