@@ -53,6 +53,11 @@ function norm(s){return String(s||'').replace(/[أإآ]/g,'ا').replace(/ى/g,'�
 function strip(w){return w.length>3&&(w.indexOf('لل')===0||w.indexOf('ال')===0)?w.slice(2):w}
 function kwList(k){return String(k||'').split(/[,،]+/).map(function(x){return norm(x).trim()}).filter(Boolean)}
 function match(it,kws){var nm=norm(it.n),toks=nm.split(/[\s\-_\/()]+/).map(strip);return kws.some(function(k){return k.indexOf(' ')>-1?nm.indexOf(k)>-1:toks.some(function(t){return t.indexOf(k)===0})})}
-window.GPS={TEXTS:T,norm:norm,strip:strip,kwList:kwList,match:match,
+function pct(v,max){v=parseFloat(v);return v>0?Math.min(v,max):0}
+/* نسبة الكمية: خصم للكيلو فأكثر (سالب)، وزيادة للكميات الأقل (موجب) */
+function rate(it,q,set){if(!it||it.u==='L')return 0;var g=(set&&set.pricing)||{},p=it.pr,r=p&&p.mode==='custom'?p:g,ex=p&&p.mode==='exempt';
+ if(q>=1000)return-pct(r.disc1000,100);if(ex)return 0;return pct(q>=500?r.m500:q>=250?r.m250:r.m30,500)}
+function price(it,q,set){return it.u==='L'?Math.round(q*it.k):Math.round(q*it.k*(100+rate(it,q,set))/100000+1e-9)}
+window.GPS={rate:rate,price:price,TEXTS:T,norm:norm,strip:strip,kwList:kwList,match:match,
  IMAGES:[['logo','الشعار (أعلى الرئيسية)','assets/images/logo.jpg'],['hero','البانر الرئيسي','assets/images/hero.jpg'],['features','شريط المميزات','assets/images/features.jpg'],['banner2','البانر السفلي','assets/images/banner2.jpg'],['bottle','صورة العبوات في كروت الزيوت','assets/images/bottle-sm.jpg']]};
 })();

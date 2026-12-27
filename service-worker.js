@@ -1,5 +1,5 @@
-const V='gps-v8';
-const SHELL=['./','index.html','style.css','script.js','shared.js','loader.js','install.js','manifest.json','site-data.json',
+const V='gps-v9';
+const SHELL=['./','index.html','invoice.html','style.css','script.js','shared.js','loader.js','install.js','manifest.json','site-data.json',
 'assets/video/splash.mp4','assets/images/bottle.jpg','assets/images/bottle-sm.jpg','assets/images/logo.jpg','assets/images/hero.jpg','assets/images/features.jpg','assets/images/banner2.jpg',
 'assets/images/tile1.jpg','assets/images/tile2.jpg','assets/images/tile3.jpg','assets/images/tile4.jpg','assets/images/tile5.jpg','assets/images/tile6.jpg',
 'assets/icons/icon-192.png','assets/icons/icon-512.png','assets/apple-touch-icon.png'];
