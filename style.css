@@ -130,3 +130,6 @@ a.agentsbtn{text-align:center;text-decoration:none}
 
 .card.na{position:relative}.card.na img{opacity:.45;filter:grayscale(1)}.card.na:after{content:"غير متوفر";position:absolute;top:8px;right:8px;background:#c4151c;color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:8px}
 .namsg{color:#c4151c;font-weight:800;text-align:center;margin:12px 0}
+
+.tiles{display:flex;flex-wrap:wrap;justify-content:center}.tile{width:calc((100% - 20px)/3)}
+.sechead{display:block;width:calc(100% - 24px);max-width:520px;margin:8px auto;border-radius:14px}

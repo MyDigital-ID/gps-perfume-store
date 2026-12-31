@@ -32,7 +32,7 @@ function show(){
  fetch('site-data.json?v='+Date.now()).then(function(r){return r.json()}).catch(function(){return{branches:[]}}).then(function(D){
   var B=D.branches.filter(function(b){return b.id===d.b})[0]||{},L=B.same?D.branches.filter(function(b){return b.id===B.same})[0]:B,sum=0,o=d.o||{};
   var rows=d.i.map(function(r,x){var it=((L&&L.items)||[]).filter(function(y){return r[0]&&y.c===r[0]})[0],name=r[4]||(it&&it.n)||'—';sum+=r[2];
-   return'<tr><td>'+(x+1)+'</td><td>'+esc(name)+'</td><td><bdi>'+esc(r[0]||'طلب خاص')+'</bdi></td><td>'+fmt(r[1])+' '+(r[3]?'لتر':'جم')+'</td><td>'+(r[0]?fmt(r[2])+' ج.م':'—')+'</td></tr>'}).join('');
+   return'<tr><td>'+(x+1)+'</td><td>'+esc(name)+'</td><td><bdi>'+esc(r[0]||'طلب خاص')+'</bdi></td><td>'+fmt(r[1])+' '+esc(typeof r[3]==='string'?r[3]:r[3]?'لتر':'جم')+'</td><td>'+(r[0]?fmt(r[2])+' ج.م':'—')+'</td></tr>'}).join('');
   m.innerHTML='<header><div><h1>فاتورة طلب</h1><div>'+esc(B.name||'')+' — '+esc(d.d)+'</div></div><img src="'+esc((D.images&&D.images.logo)||'assets/images/logo.jpg')+'" alt="GPS"></header><div class="info"><b>العميل:</b> '+esc(o.n)+'<br><b>الموبايل:</b> <bdi dir="ltr">'+esc(o.m)+'</bdi><br><b>العنوان:</b> '+esc(o.g)+' — '+esc(o.a)+(o.x?'<br><b>ملاحظات:</b> '+esc(o.x):'')+'</div><table><tr><th>م</th><th>الصنف</th><th>الكود</th><th>الكمية</th><th>السعر</th></tr>'+rows+'</table><div class="sum">الإجمالي: '+fmt(sum)+' ج.م</div><button type="button" onclick="window.print()">طباعة / حفظ PDF</button>';
  });
 }
